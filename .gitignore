@@ -1,0 +1,20 @@
+## Ignore Visual Studio temp files
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.vsidx
+*.db
+*.db-shm
+*.db-wal
+
+## Ignore build outputs
+*/bin/
+*/obj/
+
+## Ignore publish folder
+publish/
+
+## Ignore sensitive configs
+appsettings.*.json

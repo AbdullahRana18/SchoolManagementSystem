@@ -1,0 +1,17 @@
+﻿@model SchoolMvcApp.Models.Department;
+<h2 class="text-danger mb-4">Confirm Deletion</h2>
+<div class="border rounded-3 shadow-sm p-4 bg-light">
+<p class="mb-4">Are you sure you want to Delete this Department?</p>
+
+<dl class="row">
+    <dt class="col-sm-3 text-danger fw-semibold">Department Name</dt>
+    <dd class="col-sm-9">@Model.DeptName</dd>
+</dl>
+
+<form asp-action="DeleteConfirmed" method="post" class="mt-4">
+      <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger px-4 rounded-3 me-2">Delete</button>
+   <a asp-action="Index" class="btn btn-secondary px-4 rounded-3">Cancel</a>
+
+</form>
+</div>

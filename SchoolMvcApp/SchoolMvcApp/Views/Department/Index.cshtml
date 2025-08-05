@@ -1,0 +1,28 @@
+﻿@model List<SchoolMvcApp.Models.Department>
+
+<h2>Department List</h2>
+
+<a class="btn btn-primary mb-3" href="/Department/Create">Create New</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Department Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var dept in Model)
+        {
+            <tr>
+                <td>@dept.Id</td>
+                <td>@dept.DeptName</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="/Department/Edit/@dept.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" href="/Department/Delete/@dept.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

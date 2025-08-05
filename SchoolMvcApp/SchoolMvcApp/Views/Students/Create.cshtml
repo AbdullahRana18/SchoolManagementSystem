@@ -1,0 +1,45 @@
+﻿@model SchoolMvcApp.Models.Student
+@{
+    var departments = ViewBag.Departments as List<SchoolMvcApp.Models.Department>;
+}
+
+<h2 class="text-primary mb-4">Add Student</h2>
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<form asp-action="Create" method="post" class="border p-4 rounded shadow-sm bg-light">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label text-dark fw-semibold"></label>
+        <input asp-for="Name" class="form-control rounded-3" />
+        <span asp-validation-for="Name" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Age" class="form-label text-dark fw-semibold"></label>
+        <input asp-for="Age" class="form-control rounded-3" />
+        <span asp-validation-for="Age" class="text-danger small"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DepartmentId" class="form-label text-dark fw-semibold"></label>
+        <select asp-for="DepartmentId" class="form-select rounded-3">
+            <option value="">--Select Department--</option>
+            @foreach (var d in departments)
+            {
+                <option value="@d.Id">@d.DeptName</option>
+            }
+        </select>
+        <span asp-validation-for="DepartmentId" class="text-danger small"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary px-4 py-2 rounded-3">Save</button>
+</form>
+
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

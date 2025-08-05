@@ -1,0 +1,32 @@
+﻿@model List<SchoolMvcApp.Models.Student>
+
+<h2 class="mb-4">Students List</h2>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary px-4 rounded-3">+ Add Student</a>
+</div>
+
+<table class="table table-bordered table-striped table-hover shadow-sm bg-white rounded-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Department</th>
+            <th style="width: 180px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Name</td>
+                <td>@s.Age</td>
+                <td>@s.Department?.DeptName</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-warning btn-sm me-2">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
